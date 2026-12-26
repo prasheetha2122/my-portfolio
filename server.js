@@ -29,9 +29,10 @@ async function start() {
     res.sendFile(path.join(__dirname, "index.html"))
   );
 
-  app.listen(3000, "127.0.0.1", () => {
-    console.log("Portfolio running at http://localhost:3000");
-  });
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Portfolio running on port ${PORT}`);
+});
 }
 
 start().catch(error => console.error("Startup failed:", error.message));
